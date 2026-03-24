@@ -1,0 +1,29 @@
+# Default configuration for deep-research skill
+# Environment variables can override values (e.g., NOTION_TOKEN)
+
+notion:
+  projects_db: ""          # Set to your Notion "Research Projects" database ID
+  sources_db: ""           # Optional: separate sources database
+  api_key: "${NOTION_TOKEN}"  # Uses NOTION_TOKEN from environment
+
+workspace: "./workspace"   # Local fallback if Notion not configured
+
+models:
+  # Strong free models (OpenRouter) - good balance of quality and availability
+  planner: "meta-llama/llama-4-maverick:free"      # 400B, excellent structured output
+  researcher: "openrouter/auto"                   # free auto-router for research
+  synthesizer: "openrouter/anthropic/claude-3.5-sonnet" # or free: openrouter/auto
+  editor: "openrouter/auto"                       # free auto-router for polish
+
+  # Optional: auto-router to best available free model
+  # auto_router: "openrouter/free"
+
+max_sources_per_workstream: 15
+concurrency: 3
+
+gateway:
+  url: "http://127.0.0.1:18789"
+  # token injected from openclaw.json when running inside OpenClaw
+
+templates:
+  report: "../templates/report.md.jinja"

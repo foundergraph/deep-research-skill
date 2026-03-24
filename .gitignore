@@ -1,0 +1,12 @@
+# Temporary/generated artifacts
+temporary/
+workspace/
+output/
+*.log
+
+# Development/packaging artifacts (if any)
+# __pycache__/
+# *.py[cod]
+# .venv/
+# venv/
+# .env
